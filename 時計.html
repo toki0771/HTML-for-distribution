@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OBS Digital Clock</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+
+        body {
+            /* OBSで背景を透過させるための設定 */
+            background-color: rgba(0, 0, 0, 0); 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Inter', sans-serif;
+            -webkit-user-select: none; /* テキスト選択を無効化 */
+            user-select: none;
+        }
+
+        .clock-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px 40px;
+            border-radius: 20px;
+            background-color: rgba(0, 0, 0, 0.6); /* 時計の背景色 */
+            backdrop-filter: blur(10px); /* 背景のぼかし効果 */
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37); /* シャドウ */
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        .time {
+            font-size: 8rem; /* 時間の文字サイズ */
+            font-weight: 700;
+            color: #f08080; /* 朱鷺色 (#f08080) に変更 */
+            text-shadow: 0 0 10px rgba(240, 128, 128, 0.5); /* 文字のシャドウを朱鷺色に合わせる */
+            transition: color 0.5s ease-in-out;
+            letter-spacing: -3px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="clock-container">
+    <div class="time" id="clock-time"></div>
+</div>
+
+<script>
+    function updateClock() {
+        const now = new Date();
+        
+        // 時間のフォーマット
+        const hours = String(now.getHours()).padStart(2, '0');
+        const minutes = String(now.getMinutes()).padStart(2, '0');
+        const seconds = String(now.getSeconds()).padStart(2, '0');
+        
+        const timeString = `${hours}:${minutes}:${seconds}`;
+
+        document.getElementById('clock-time').textContent = timeString;
+    }
+
+    // 1秒ごとに時計を更新
+    setInterval(updateClock, 1000);
+    // ページロード時に即座に更新
+    updateClock();
+</script>
+
+</body>
+</html>
